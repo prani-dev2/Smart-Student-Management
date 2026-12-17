@@ -107,6 +107,7 @@ export const navGroupsFor = (role) => {
       label: 'Administration',
       items: [
         { label: 'Reports', to: '/reports', icon: ReportsIcon },
+        { label: 'Leave management', to: '/leave-management', icon: FileTextIcon },
         { label: 'Activity log', to: '/activity', icon: ClockIcon },
         { label: 'System status', to: '/status', icon: ServerIcon },
       ],
@@ -128,6 +129,7 @@ export const pageTitles = {
   '/my-syllabus': 'My syllabus',
   '/teaching-plan': "Today's teaching plan",
   '/reports': 'Reports',
+  '/leave-management': 'Leave management',
   '/activity': 'Activity log',
   '/status': 'System status',
   '/portal': 'My portal',

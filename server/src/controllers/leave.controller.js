@@ -312,6 +312,54 @@ export async function downloadLeaveDocument(req, res) {
   res.send(application.document.data);
 }
 
+/** GET /api/leave - every application for the admin review desk. */
+export async function listLeaveApplications(req, res) {
+  const applications = await LeaveApplication.find({})
+    .select('-document.data')
+    .populate('student', 'name rollNumber department semester section')
+    .sort({ createdAt: -1 })
+    .lean();
+
+  const statusFilter = String(req.query.status || '').trim().toLowerCase();
+  const term = String(req.query.q || '').trim().toLowerCase();
+
+  const rows = applications
+    .map((row) => ({
+      ...shape(row),
+      student:
+        row.student && row.student._id
+          ? {
+              id: row.student._id,
+              name: row.student.name,
+              rollNumber: row.student.rollNumber,
+              department: row.student.department,
+              semester: row.student.semester,
+              section: row.student.section,
+            }
+          : null,
+    }))
+    .filter((row) => {
+      if (statusFilter && row.status !== statusFilter) return false;
+      if (!term) return true;
+      return [
+        row.applicationId,
+        row.student?.name,
+        row.student?.rollNumber,
+        row.leaveType,
+        row.reason,
+        row.remarks,
+      ].some((value) => String(value || '').toLowerCase().includes(term));
+    });
+
+  res.json({
+    success: true,
+    data: {
+      summary: summaryOf(applications),
+      applications: rows,
+    },
+  });
+}
+
 /**
  * PATCH /api/leave/:id
  * The reviewer path for the academic office. Admin only. It is the only way a
