@@ -24,6 +24,7 @@ import MyTimetablePage from '../pages/MyTimetablePage';
 import FacultyTimetablePage from '../pages/FacultyTimetablePage';
 import AcademicHistoryPage from '../pages/AcademicHistoryPage';
 import LeaveApplicationPage from '../pages/LeaveApplicationPage';
+import LeaveManagementPage from '../pages/LeaveManagementPage';
 import AssistantPage from '../pages/AssistantPage';
 import PlannerPage from '../pages/PlannerPage';
 import FacultyMenteesPage from '../pages/FacultyMenteesPage';
@@ -180,6 +181,14 @@ export default function AppRouter() {
           element={
             <RequireRole roles={staff}>
               <ReportsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="leave-management"
+          element={
+            <RequireRole roles={['admin']}>
+              <LeaveManagementPage />
             </RequireRole>
           }
         />

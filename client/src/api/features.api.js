@@ -63,6 +63,11 @@ export const submitLeaveApplication = (payload) => api.post('/me/leave', payload
 export const cancelLeaveApplication = (id) =>
   api.patch(`/me/leave/${id}/cancel`).then(unwrap);
 
+/* Admin leave review */
+export const fetchAllLeaveApplications = () => api.get('/leave').then(unwrap);
+export const reviewLeaveApplication = (id, payload) =>
+  api.patch(`/leave/${id}`, payload).then(unwrap);
+
 /* Academic history */
 export const fetchMyAcademicHistory = () => api.get('/me/academic-history').then(unwrap);
 
